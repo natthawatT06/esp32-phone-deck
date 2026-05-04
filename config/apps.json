@@ -1,0 +1,37 @@
+[
+  {
+    "id": "steam",
+    "name": "Steam",
+    "group": "Games",
+    "accent": "#27e2a4",
+    "command": "steam://open/main"
+  },
+  {
+    "id": "edge",
+    "name": "Microsoft Edge",
+    "group": "Web",
+    "accent": "#31c7f7",
+    "command": "msedge"
+  },
+  {
+    "id": "notepad",
+    "name": "Notepad",
+    "group": "Tools",
+    "accent": "#f6d365",
+    "command": "notepad"
+  },
+  {
+    "id": "calculator",
+    "name": "Calculator",
+    "group": "Tools",
+    "accent": "#ff5da2",
+    "command": "calc"
+  },
+  {
+    "id": "explorer",
+    "name": "File Explorer",
+    "group": "System",
+    "accent": "#9af04d",
+    "command": "explorer"
+  }
+]

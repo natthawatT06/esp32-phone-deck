@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phone Deck</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">PHONE DECK</p>
+          <h1 id="pageTitle">คอนโทรลคอมจากมือถือ</h1>
+        </div>
+        <div class="status" id="status">พร้อม</div>
+      </section>
+
+      <section class="hub-grid">
+        <aside class="panel pc-panel">
+          <div class="panel-head">
+            <h2>ลิงก์มือถือ</h2>
+            <span class="signal"></span>
+          </div>
+          <div id="urls" class="urls"></div>
+          <div class="panel-head events-head">
+            <h2>คำสั่งล่าสุด</h2>
+          </div>
+          <div id="events" class="events"></div>
+        </aside>
+
+        <section class="deck" aria-label="Phone deck controls">
+          <div class="quick-actions" id="quickActions"></div>
+          <div class="apps" id="apps"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

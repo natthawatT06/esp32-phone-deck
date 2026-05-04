@@ -1,0 +1,347 @@
+:root {
+  color-scheme: dark;
+  --ink: #f3f1e8;
+  --muted: #a8aaa0;
+  --panel: #171812;
+  --panel-2: #202217;
+  --line: #34382a;
+  --black: #090a07;
+  --green: #27e2a4;
+  --cyan: #31c7f7;
+  --pink: #ff5da2;
+  --yellow: #f6d365;
+  font-family: "Bahnschrift", "Segoe UI Variable", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(49, 199, 247, 0.09), transparent 34%),
+    linear-gradient(315deg, rgba(255, 93, 162, 0.08), transparent 42%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 28px),
+    var(--black);
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  max-width: 720px;
+  font-size: clamp(2rem, 6vw, 4.8rem);
+  line-height: 0.94;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+.status {
+  min-width: 132px;
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  text-align: center;
+  background: #11130e;
+  color: var(--yellow);
+  font-size: 0.95rem;
+}
+
+.status[data-mood="ok"] {
+  color: var(--green);
+}
+
+.status[data-mood="error"] {
+  color: var(--pink);
+}
+
+.status[data-mood="busy"] {
+  color: var(--cyan);
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 18px;
+}
+
+.panel,
+.deck {
+  border: 1px solid var(--line);
+  background: rgba(23, 24, 18, 0.92);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.panel {
+  padding: 18px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.signal {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 18px var(--green);
+}
+
+.urls {
+  display: grid;
+  gap: 10px;
+}
+
+.urls p,
+.events p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.url-pill {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  background: #0e100c;
+  text-align: left;
+  cursor: pointer;
+}
+
+.events-head {
+  margin-top: 26px;
+}
+
+.events {
+  display: grid;
+  gap: 8px;
+}
+
+.event-row {
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+  background: #0e100c;
+}
+
+.event-row strong {
+  font-size: 0.92rem;
+}
+
+.event-row small {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.deck {
+  min-height: 620px;
+  padding: 18px;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(78px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.action-button,
+.app-tile {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.action-button {
+  display: grid;
+  place-items: center;
+  min-height: 86px;
+  gap: 2px;
+}
+
+.action-button span {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.action-button small,
+.app-tile small {
+  color: var(--muted);
+}
+
+.action-button:hover,
+.app-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  background: #282c1d;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.app-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 118px;
+  padding: 14px;
+  text-align: left;
+  overflow: hidden;
+}
+
+.app-tile::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--accent);
+  box-shadow: 0 0 24px var(--accent);
+}
+
+.tile-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border: 1px solid color-mix(in srgb, var(--accent), white 12%);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent), black 78%);
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.tile-copy {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tile-copy strong {
+  overflow-wrap: anywhere;
+  font-size: 1.04rem;
+}
+
+.controller .shell {
+  width: min(100% - 18px, 540px);
+  padding: 14px 0;
+}
+
+.controller .topbar {
+  align-items: start;
+  padding-bottom: 12px;
+}
+
+.controller h1 {
+  font-size: 2.2rem;
+}
+
+.controller .pc-panel {
+  display: none;
+}
+
+.controller .hub-grid {
+  display: block;
+}
+
+.controller .deck {
+  min-height: calc(100vh - 116px);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.controller .quick-actions {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.controller .action-button {
+  min-height: 68px;
+}
+
+.controller .action-button span {
+  font-size: 1.5rem;
+}
+
+.controller .action-button small {
+  font-size: 0.7rem;
+}
+
+.controller .apps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.controller .app-tile {
+  display: grid;
+  min-height: 132px;
+  align-content: space-between;
+}
+
+@media (max-width: 760px) {
+  .hub-grid {
+    display: block;
+  }
+
+  .pc-panel {
+    display: none;
+  }
+
+  .topbar {
+    align-items: start;
+  }
+
+  .status {
+    min-width: 108px;
+    max-width: 40vw;
+  }
+}

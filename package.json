@@ -1,0 +1,12 @@
+{
+  "name": "esp32-phone-deck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use an ESP32 and a phone as a deck-style controller for launching apps on a Windows PC.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
